@@ -204,6 +204,8 @@ PROMPTS = {
 biztalk_antigravity/
 │
 ├── .venv/                      # 가상환경
+├── api/
+│   └── index.py                # Vercel Serverless Function 진입점
 ├── backend/
 │   ├── main.py                 # FastAPI 앱 + CORS 설정
 │   ├── routers/
@@ -224,6 +226,8 @@ biztalk_antigravity/
 │       └── app.js
 ├── .env                    # API 키 (git 제외)
 ├── .gitignore
+├── requirements.txt        # Vercel 배포용 루트 Python 의존성
+├── vercel.json             # Vercel 라우팅 및 번들 설정
 └── PRD_업무말투변환기.md
 ```
 
@@ -500,8 +504,14 @@ uvicorn main:app --reload --port 8000
 
 ```json
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend,frontend}/**"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/api/index" }
   ]
 }
 ```

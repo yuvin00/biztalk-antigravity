@@ -43,6 +43,8 @@ biztalk_antigravity/
 ├── .venv/                      # Python 가상환경 (STEP 1에서 생성)
 ├── docs/
 │   └── plans/                  # 단계별 실행 계획서 (plan.md) 저장 위치
+├── api/                        # Vercel Serverless Function 진입점
+│   └── index.py                # backend/main.py FastAPI 앱 연결
 ├── backend/                    # STEP 2에서 구현
 │   ├── main.py                 # FastAPI 앱, CORS, 정적 파일/라우터 연결
 │   ├── routers/convert.py      # POST /api/convert 라우터
@@ -50,10 +52,12 @@ biztalk_antigravity/
 │   ├── prompts/templates.py    # 수신 대상 4종 프롬프트 템플릿
 │   ├── models/schemas.py       # ConvertRequest / ConvertResponse 스키마
 │   └── requirements.txt        # 백엔드 Python 의존성
-└── frontend/                   # STEP 3에서 구현
-    ├── index.html
-    ├── css/style.css
-    └── js/app.js
+├── frontend/                   # STEP 3에서 구현
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/app.js
+├── requirements.txt            # Vercel 빌드용 루트 Python 의존성
+└── vercel.json                 # Vercel 라우팅 및 번들 설정
 ```
 
 ### 1.5 API 명세 요약
